@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local wrangler dev. Never commit real secrets.
+ADMIN_EMAIL=jamesguy41956@gmail.com
+# Prefer ADMIN_PASSWORD_HASH in production. ADMIN_PASSWORD is accepted for local setup.
+ADMIN_PASSWORD=replace-with-a-local-password
+# ADMIN_PASSWORD_HASH=pbkdf2$100000$<salt>$<hash>
+SESSION_SECRET=replace-with-a-long-random-string
+# Optional: required to complete first-run password setup on a public host.
+# SETUP_TOKEN=replace-with-a-setup-token
