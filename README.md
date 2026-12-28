@@ -28,15 +28,17 @@ npm run build
 
 ## Cloudflare setup
 
-These steps assume the `finux.tech` zone is already on the Cloudflare account that will own the Worker. As of 28 December 2026, `james.finux.tech` had no DNS record.
+These steps assume the `finux.tech` zone is already on the Cloudflare account that will own the Worker. The D1 database `james-space` is `ba3db2d3-6584-49bc-89f6-42bb72ee3c03`, and `james.finux.tech` is attached as a Worker custom domain.
 
 ### 1. Create the D1 database
+
+The production database already exists. To recreate it:
 
 ```sh
 npx wrangler d1 create james-space
 ```
 
-Copy the returned `database_id` into `wrangler.toml`, replacing the placeholder `00000000-0000-0000-0000-000000000001`.
+Copy the returned `database_id` into `wrangler.toml`.
 
 Optional KV fallback (only needed if you prefer KV over D1):
 
