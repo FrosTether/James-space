@@ -1,0 +1,33 @@
+"$schema" = "./node_modules/wrangler/config-schema.json"
+name = "james-space"
+main = "src/index.ts"
+compatibility_date = "2026-12-28"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+# Custom domain for the public hub. wrangler deploy creates the DNS record
+# when the finux.tech zone is on this Cloudflare account.
+[[routes]]
+pattern = "james.finux.tech"
+custom_domain = true
+
+[vars]
+ADMIN_EMAIL = "jamesguy41956@gmail.com"
+
+# Replace database_id after: npx wrangler d1 create james-space
+[[d1_databases]]
+binding = "DB"
+database_name = "james-space"
+database_id = "00000000-0000-0000-0000-000000000001"
+migrations_dir = "migrations"
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.01
