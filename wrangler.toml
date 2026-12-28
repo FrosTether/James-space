@@ -14,11 +14,10 @@ custom_domain = true
 [vars]
 ADMIN_EMAIL = "jamesguy41956@gmail.com"
 
-# Replace database_id after: npx wrangler d1 create james-space
 [[d1_databases]]
 binding = "DB"
 database_name = "james-space"
-database_id = "00000000-0000-0000-0000-000000000001"
+database_id = "ba3db2d3-6584-49bc-89f6-42bb72ee3c03"
 migrations_dir = "migrations"
 
 [observability]
